@@ -14,7 +14,7 @@ jobs:
 
       - name: Extraer proyecto
         run: |
-          unzip -o PANILO_BOT_PRO_3_1_ULTRA_AI.zip
+          unzip -o PANILO_BOT_PRO_3_1_ULTRA_AI.zip -x ".github/workflows/*"
 
       - name: Guardar archivos
         run: |
