@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "42839358147",
+    "project_id": "panilo-bot-pro",
+    "storage_bucket": "panilo-bot-pro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:42839358147:android:c0e7c1bcc35b6643044076",
+        "android_client_info": {
+          "package_name": "com.panilo.bot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6vl_cipRquDkBJrvNYU7fgzxSKwuPgG8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
