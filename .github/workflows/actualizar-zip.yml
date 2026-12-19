@@ -1,0 +1,74 @@
+name: Actualizar PANILO desde ZIP
+
+on:
+  push:
+    paths:
+      - 'PANILO_BOT_PRO_*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panilo-actualizacion
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Extraer ultima version
+        run: |
+          python - <<'PY'
+          import pathlib, zipfile, tempfile, shutil, re
+
+          archivos = list(pathlib.Path('.').glob('PANILO_BOT_PRO_*.zip'))
+          def version(p):
+              m = re.search(r'PRO_(\d+)_(\d+)', p.name)
+              return tuple(map(int, m.groups())) if m else (0, 0)
+
+          archivo = max(archivos, key=version)
+          with tempfile.TemporaryDirectory() as tmp:
+              with zipfile.ZipFile(archivo) as z:
+                  for item in z.infolist():
+                      p = pathlib.PurePosixPath(item.filename)
+                      if p.is_absolute() or '..' in p.parts:
+                          raise ValueError('Ruta ZIP insegura')
+                  z.extractall(tmp)
+
+              candidatos = list(pathlib.Path(tmp).rglob('server.py'))
+              if len(candidatos) != 1:
+                  raise ValueError('Estructura ZIP no reconocida')
+
+              origen = candidatos[0].parent
+              for nombre in ['server.py', 'index.html', 'android']:
+                  if not (origen / nombre).exists():
+                      raise ValueError('Archivo requerido ausente: ' + nombre)
+
+              for p in origen.iterdir():
+                  if p.name.startswith('.') or p.suffix == '.zip':
+                      continue
+                  if p.name in ['google-services.json', 'service-account.json']:
+                      continue
+                  if p.is_dir():
+                      shutil.copytree(p, p.name, dirs_exist_ok=True,
+                          ignore=shutil.ignore_patterns('.env*', 'google-services.json', '*.jks', '*.pem', '*service-account*'))
+                  else:
+                      shutil.copy2(p, p.name)
+          PY
+
+      - name: Guardar actualizacion
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Actualizar PANILO desde ZIP"
+            git push
+          fi
+          
