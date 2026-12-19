@@ -19,5 +19,8 @@ Limitaciones: prototipo de servidor, no desplegado ni probado con Meta real. No 
 ## 3.2 actualizacion parcial
 Menu inferior, herramientas, nueve temas, exportacion CSV web y seguridad biometrica Android mediante BiometricPrompt. La alternativa es la credencial del dispositivo, no un PIN propio de seis digitos. Activar desde el boton nativo Seguridad. No se ha compilado ni probado en telefono; exportacion desde WebView no verificada. Se mantienen servidor y configuraciones anteriores. Las restantes mejoras propuestas no estan implementadas. Meta sigue requiriendo configuracion y pruebas reales.
 
-## 3.4
+## 3.5
 Actualizar los archivos del servidor en GitHub y desplegar en Render antes de abrir la APK. La interfaz se carga desde Render; instalar solamente la APK no actualiza el HTML. Se desactiva cache de WebView, se actualiza el nombre del artefacto y se ajusta el bloqueo al pasar a segundo plano. Compilacion y biometria fisica pendientes de prueba.
+
+### 3.5
+Bloqueo nativo activo por defecto, al inicio y tras dos minutos de inactividad. Alternativa: credencial del dispositivo Android. Requiere seguridad configurada en Android. Compilar y probar en dispositivo.
