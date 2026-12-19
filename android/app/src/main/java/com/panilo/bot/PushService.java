@@ -1,0 +1,3 @@
+package com.panilo.bot;
+import android.app.*;import android.content.*;import com.google.firebase.messaging.*;
+public class PushService extends FirebaseMessagingService {public void onMessageReceived(RemoteMessage m){PendingIntent p=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);Notification n=new Notification.Builder(this,"panilo").setSmallIcon(android.R.drawable.ic_dialog_email).setContentTitle("PANILO BOT PRO").setContentText("Nueva actividad de WhatsApp").setContentIntent(p).setAutoCancel(true).build();getSystemService(NotificationManager.class).notify((int)System.currentTimeMillis(),n);}}
