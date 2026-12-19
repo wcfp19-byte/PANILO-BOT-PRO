@@ -21,7 +21,9 @@ def auth():
  if not PASSWORD or not a or a.username!='admin' or not hmac.compare_digest(a.password or '',PASSWORD):return Response('Acceso restringido',401,{'WWW-Authenticate':'Basic realm="PANILO"'})
  if request.method=='POST' and not request.is_json:return jsonify(error='JSON requerido'),415
 @app.get('/')
-def index():return send_file('index.html')
+def index():return send_file('index.html',max_age=0)
+@app.get('/logo.png')
+def logo():return send_file('logo.png')
 @app.get('/api/state')
 def state():return jsonify(load())
 @app.post('/api/state')

@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 if (file('google-services.json').exists()) { apply plugin: 'com.google.gms.google-services' }
 android { namespace 'com.panilo.bot'; compileSdk 35
- defaultConfig { applicationId 'com.panilo.bot'; minSdk 26; targetSdk 35; versionCode 31; versionName '3.1' }
+ defaultConfig { applicationId 'com.panilo.bot'; minSdk 26; targetSdk 35; versionCode 34; versionName '3.4' }
 }
-dependencies { implementation platform('com.google.firebase:firebase-bom:33.7.0'); implementation 'com.google.firebase:firebase-messaging' }
+dependencies { implementation "androidx.biometric:biometric:1.1.0"; implementation platform('com.google.firebase:firebase-bom:33.7.0'); implementation 'com.google.firebase:firebase-messaging' }

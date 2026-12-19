@@ -15,3 +15,9 @@ Limitaciones: prototipo de servidor, no desplegado ni probado con Meta real. No 
 - Firebase: crea proyecto Android com.panilo.bot, descarga google-services.json, agrega su contenido al secreto GitHub GOOGLE_SERVICES_JSON. Habilita FCM y configura la cuenta de servicio en Render.
 - GitHub Actions: Android APK > Run workflow > descarga artefacto. APK debug para pruebas, no distribucion final. Abre la app, escribe URL HTTPS del servidor y clave admin. Autoriza notificaciones. Reabre y conecta para actualizar token. La interfaz administrativa es WebView; la conexion y push usan Android nativo Java.
 - No se ha compilado ni probado la APK ni las APIs externas. No incluye biometria. Las notificaciones no contienen mensajes privados. El webhook es sincrono y no garantiza reintentos de envios fallidos; para produccion requiere cola durable y pruebas de concurrencia. Usa un solo worker y disco persistente.
+
+## 3.2 actualizacion parcial
+Menu inferior, herramientas, nueve temas, exportacion CSV web y seguridad biometrica Android mediante BiometricPrompt. La alternativa es la credencial del dispositivo, no un PIN propio de seis digitos. Activar desde el boton nativo Seguridad. No se ha compilado ni probado en telefono; exportacion desde WebView no verificada. Se mantienen servidor y configuraciones anteriores. Las restantes mejoras propuestas no estan implementadas. Meta sigue requiriendo configuracion y pruebas reales.
+
+## 3.4
+Actualizar los archivos del servidor en GitHub y desplegar en Render antes de abrir la APK. La interfaz se carga desde Render; instalar solamente la APK no actualiza el HTML. Se desactiva cache de WebView, se actualiza el nombre del artefacto y se ajusta el bloqueo al pasar a segundo plano. Compilacion y biometria fisica pendientes de prueba.
